@@ -26,6 +26,17 @@ ARG PMWIKI_DIR='/var/www/html/pmwiki'
 # use base php apache image which by default only supports http (no https)
 # ------------------------------------------------------------------------
 FROM php:7.4-apache
+
+RUN set -eux; \
+    sed -i '/deb.debian.org\|security.debian.org/d' /etc/apt/sources.list; \
+    printf '%s\n' \
+      'deb [check-valid-until=no] http://archive.debian.org/debian bullseye main' \
+      'deb [check-valid-until=no] http://archive.debian.org/debian bullseye-updates main' \
+      'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian-security/20260903T220410Z/ bullseye-security main' \
+      > /etc/apt/sources.list; \
+    apt-get update
+
+
 # src:
 #    php https://github.com/docker-library/docs/blob/master/php/README.md#apache-with-a-dockerfile
 #
